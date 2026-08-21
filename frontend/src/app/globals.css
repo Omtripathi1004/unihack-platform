@@ -505,13 +505,129 @@ body {
   gap: 16px;
 }
 
-@media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3 { grid-template-columns: 1fr; }
+/* ================================================================ */
+/* MULTI-DEVICE RESPONSIVE BREAKPOINTS (Mobile, Tablet, Desktop) */
+/* ================================================================ */
+
+/* Large Desktop / Ultra-wide (1440px+) */
+@media (min-width: 1440px) {
+  .app-container {
+    max-width: 1560px;
+    padding: 24px 32px 80px;
+  }
 }
 
-@media (max-width: 768px) {
-  .grid-2, .grid-4 { grid-template-columns: 1fr; }
-  .app-container { padding: 12px 14px; }
+/* Standard Laptops & Tablets Landscape (1025px - 1280px) */
+@media (max-width: 1280px) {
+  .app-container {
+    padding: 16px 20px 64px;
+    gap: 16px;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
+/* Tablets Portrait (769px - 1024px) */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .header-glass {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* Mobile & Small Tablets (481px - 768px) */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 10px 12px 70px;
+    gap: 14px;
+  }
+
+  .header-glass {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .header-glass > div:last-child {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .grid-4, .grid-3, .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .modal-content {
+    max-width: 95vw !important;
+    margin: 16px auto !important;
+    max-height: 94vh;
+  }
+
+  .modal-body {
+    padding: 14px;
+  }
+
+  .modal-footer {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Compact Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  .app-container {
+    padding: 8px 10px 80px;
+    gap: 12px;
+  }
+
+  h1, h2 {
+    font-size: 1.25rem !important;
+  }
+
+  .card-title {
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .btn-sm {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .badge {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+  }
+
+  .modal-content {
+    max-width: 98vw !important;
+    border-radius: 8px;
+  }
+}
+
 

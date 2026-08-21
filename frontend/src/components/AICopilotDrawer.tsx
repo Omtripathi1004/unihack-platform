@@ -168,7 +168,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
       <div
         style={{
           width: '100%',
-          maxWidth: '460px',
+          maxWidth: 'min(460px, 100vw)',
           height: '100%',
           background: '#090d14',
           borderLeft: '1px solid rgba(255, 255, 255, 0.1)',
