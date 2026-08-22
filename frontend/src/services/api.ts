@@ -286,29 +286,6 @@ export const api = {
     return res.json();
   },
 
-  // UniHack 2026 Hackathon Arena
-  async getHackathonChallenges(): Promise<any[]> {
-    const res = await fetch(`${API_BASE}/api/hackathon/challenges`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to fetch hackathon challenges');
-    return res.json();
-  },
-
-  async getHackathonLeaderboard(): Promise<any[]> {
-    const res = await fetch(`${API_BASE}/api/hackathon/leaderboard`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to fetch hackathon leaderboard');
-    return res.json();
-  },
-
-  async evaluateHackathonSubmission(req: { challenge_id: string; model_name?: string; custom_input_text?: string }): Promise<any> {
-    const res = await fetch(`${API_BASE}/api/hackathon/evaluate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(req),
-    });
-    if (!res.ok) throw new Error('Failed to evaluate hackathon challenge');
-    return res.json();
-  },
-
   // Platform Events & Telemetry
   async getPlatformEvents(params?: { limit?: number; event_type?: string; severity?: string }): Promise<any[]> {
     const q = new URLSearchParams();

@@ -6,7 +6,7 @@ from pydantic import BaseModel
 try:
     import lightgbm as lgb
     HAS_LIGHTGBM = True
-except ImportError:
+except Exception:
     HAS_LIGHTGBM = False
 
 class PredictionRequest(BaseModel):

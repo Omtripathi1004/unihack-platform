@@ -11,8 +11,6 @@ import {
   Share2,
   RefreshCw,
   User,
-  X,
-  Trophy,
   Activity,
   Bot
 } from 'lucide-react';
@@ -75,13 +73,6 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       subtitle: 'Predict digital shelf readiness, monthly demand velocity, and return risk',
       icon: Sparkles,
       action: () => onNavigate('prediction'),
-    },
-    {
-      id: 'tab_unihack',
-      title: 'Open UniHack 2026 AI Arena & Ground Truth',
-      subtitle: 'Evaluate model accuracy, latency, and view live competition leaderboard',
-      icon: Trophy,
-      action: () => onNavigate('unihack'),
     },
     {
       id: 'tab_catalog',

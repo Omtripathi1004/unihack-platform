@@ -1,21 +1,28 @@
 @echo off
-echo ================================================================
-echo   Launching OmniData MDM - Enterprise Next.js + FastAPI Platform
-echo ================================================================
-echo [1/2] Installing backend requirements...
-python -m pip install -r requirements.txt
+title OmniData Enterprise MDM - Website & Backend Launcher
+color 0B
+echo ======================================================================
+echo    OMNIDATA MASTER MDM - AUTOMATIC WEBSITE & FASTAPI LAUNCHER
+echo ======================================================================
+echo.
+echo [*] Checking Python environment...
+python --version >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+    echo [!] Python is not found in PATH! Please install Python 3.10+ and add it to PATH.
+    pause
+    exit /b 1
+)
 
-echo [2/2] Launching FastAPI Backend on http://127.0.0.1:8000 ...
-start "OmniData Backend (FastAPI)" cmd /k "python run.py"
+echo [*] Verifying Python requirements...
+python -m pip install -r requirements.txt --quiet --disable-pip-version-check
 
-echo [3/3] Launching Next.js Frontend on http://localhost:3000 ...
-cd frontend
-start "OmniData Frontend (Next.js)" cmd /k "npm run dev"
-cd ..
+echo [*] Starting FastAPI Backend + Next.js Website...
+echo [*] The browser will open automatically once both services are ready!
+echo.
+python run_all.py
 
-echo ================================================================
-echo   OmniData AI Platform is starting!
-echo   Frontend: http://localhost:3000
-echo   Backend API: http://localhost:8000/docs
-echo ================================================================
-pause
+if %ERRORLEVEL% NEQ 0 (
+    echo.
+    echo [!] Server encountered an issue or was stopped.
+    pause
+)

@@ -1,8 +1,10 @@
-import uvicorn
+"""
+OmniData Master MDM - Unified Launcher
+Runs both FastAPI Backend (Port 8000) and Next.js Website (Port 3000) simultaneously
+and automatically opens the browser.
+"""
+import sys
+import run_all
 
 if __name__ == "__main__":
-    print("================================================================")
-    print("  OMNICATALOG AI - ENTERPRISE B2B COMMERCE INTELLIGENCE PLATFORM")
-    print("  Starting server at http://localhost:8000")
-    print("================================================================")
-    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
+    run_all.main()

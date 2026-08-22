@@ -48,13 +48,6 @@ from app.services.copilot_engine import (
     CopilotQueryRequest,
     CopilotQueryResponse
 )
-from app.services.hackathon_engine import (
-    UniHackEngine,
-    HackathonChallenge,
-    BenchmarkScore,
-    EvaluateSubmissionRequest,
-    EvaluateSubmissionResponse
-)
 from app.services.event_bus import (
     EventBusService,
     PlatformEvent
@@ -368,28 +361,6 @@ async def execute_copilot_chat(req: CopilotQueryRequest):
     )
     return resp
 
-# ==================== UNIHACK 2026 BENCHMARK & EVALUATION ARENA ====================
-
-@app.get("/api/hackathon/challenges", response_model=List[HackathonChallenge])
-async def get_hackathon_challenges():
-    return UniHackEngine.get_challenges()
-
-@app.get("/api/hackathon/leaderboard", response_model=List[BenchmarkScore])
-async def get_hackathon_leaderboard():
-    return UniHackEngine.get_leaderboard()
-
-@app.post("/api/hackathon/evaluate", response_model=EvaluateSubmissionResponse)
-async def evaluate_hackathon_submission(req: EvaluateSubmissionRequest):
-    result = UniHackEngine.evaluate_challenge(req)
-    EventBusService.emit(
-        event_type="hackathon.challenge.evaluated",
-        title=f"UniHack Challenge Evaluated: {req.challenge_id}",
-        description=f"Model: {req.model_name} | Accuracy: {result.accuracy_pct}% | Latency: {result.execution_time_ms}ms",
-        severity="SUCCESS",
-        source="unihack.arena",
-        metadata={"challenge_id": req.challenge_id, "accuracy": result.accuracy_pct}
-    )
-    return result
 
 # ==================== REAL-TIME EVENT BUS & SYSTEM TELEMETRY ====================
 

@@ -268,53 +268,6 @@ export interface CopilotQueryResponse {
   intent: string;
 }
 
-// UniHack 2026 Hackathon Types
-export interface HackathonChallenge {
-  id: string;
-  title: string;
-  domain: string;
-  difficulty: 'Intermediate' | 'Advanced' | 'Elite';
-  description: string;
-  target_kpi: string;
-  evaluation_criteria: string[];
-  sample_input: Record<string, any>;
-  ground_truth: Record<string, any>;
-}
-
-export interface BenchmarkScore {
-  submission_name: string;
-  accuracy_score: number;
-  completeness_score: number;
-  unspsc_precision_pct: number;
-  unit_normalization_score: number;
-  throughput_items_per_sec: number;
-  avg_latency_ms: number;
-  overall_grade: string;
-  breakdown_notes: string[];
-}
-
-export interface EvaluateSubmissionRequest {
-  challenge_id: string;
-  model_name?: string;
-  custom_input_text?: string;
-  strict_tolerance?: boolean;
-}
-
-export interface EvaluateSubmissionResponse {
-  challenge_id: string;
-  model_name: string;
-  execution_time_ms: number;
-  accuracy_pct: number;
-  completeness_pct: number;
-  unspsc_match: boolean;
-  detected_specs: Record<string, any>;
-  ground_truth_specs: Record<string, any>;
-  matched_fields_count: number;
-  total_expected_fields: number;
-  benchmark_comparison: Record<string, string>;
-  ai_feedback: string;
-  evaluated_at: string;
-}
 
 // Real-time Event Stream / Telemetry
 export interface PlatformEvent {

@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { BarChart3, Sparkles, GitCompare, Database, BrainCircuit, Share2, Trophy, Activity } from 'lucide-react';
+import { BarChart3, Sparkles, GitCompare, Database, BrainCircuit, Share2, Activity } from 'lucide-react';
 
-export type TabId = 'overview' | 'studio' | 'harmonizer' | 'prediction' | 'unihack' | 'catalog' | 'telemetry' | 'export_api';
+export type TabId = 'overview' | 'studio' | 'harmonizer' | 'prediction' | 'catalog' | 'telemetry' | 'export_api';
 
 interface NavTabsProps {
   activeTab: TabId;
@@ -44,14 +44,6 @@ export const NavTabs: React.FC<NavTabsProps> = ({
       desc: 'Demand & Risk AI',
       badge: 'ML Engine',
       badgeType: 'primary',
-    },
-    {
-      id: 'unihack' as TabId,
-      label: 'UniHack Arena',
-      icon: Trophy,
-      desc: 'Benchmark & Ground Truth',
-      badge: 'Rank #1',
-      badgeType: 'success',
     },
     {
       id: 'catalog' as TabId,

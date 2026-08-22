@@ -8,7 +8,6 @@ import { OverviewView } from '../components/views/OverviewView';
 import { StudioView } from '../components/views/StudioView';
 import { HarmonizerView } from '../components/views/HarmonizerView';
 import { PredictionView } from '../components/views/PredictionView';
-import { UniHackArenaView } from '../components/views/UniHackArenaView';
 import { CatalogView } from '../components/views/CatalogView';
 import { TelemetryView } from '../components/views/TelemetryView';
 import { ExportApiView } from '../components/views/ExportApiView';
@@ -64,10 +63,9 @@ export default function HomePage() {
       else if (e.key === '2') setActiveTab('studio');
       else if (e.key === '3') setActiveTab('harmonizer');
       else if (e.key === '4') setActiveTab('prediction');
-      else if (e.key === '5') setActiveTab('unihack');
-      else if (e.key === '6') setActiveTab('catalog');
-      else if (e.key === '7') setActiveTab('telemetry');
-      else if (e.key === '8') setActiveTab('export_api');
+      else if (e.key === '5') setActiveTab('catalog');
+      else if (e.key === '6') setActiveTab('telemetry');
+      else if (e.key === '7') setActiveTab('export_api');
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -185,10 +183,6 @@ export default function HomePage() {
 
         {activeTab === 'prediction' && (
           <PredictionView />
-        )}
-
-        {activeTab === 'unihack' && (
-          <UniHackArenaView />
         )}
 
         {activeTab === 'catalog' && (
